@@ -8,7 +8,22 @@ Câu 19 hỏi giá thuê bao. Retrieval chọn mục giới thiệu CamSearch NL
 
 Điểm retrieval của câu 19 là 0,333, cao hơn một số câu đúng (thấp nhất khoảng 0,244). Tăng ngưỡng đủ để loại câu 19 sẽ loại cả câu trong phạm vi. Giữ ngưỡng 0,2 và dùng câu 19 để kiểm tra bot xử lý tài liệu không có thông tin trả lời.
 
+### So sánh ngưỡng retrieval
+
+Đã chạy `run_eval` với cùng 19 câu và cùng FAQ, chỉ thay `KB_MIN_SCORE`.
+
+| Ngưỡng | Đúng mục trong phạm vi | Không truy xuất mục ngoài phạm vi | Tổng đúng |
+| --- | --- | --- | --- |
+| 0,15 | 15/15 | 3/4 | 18/19 |
+| 0,20 | 15/15 | 3/4 | 18/19 |
+| 0,25 | 13/15 | 3/4 | 16/19 |
+| 0,34 | 6/15 | 4/4 | 10/19 |
+
+Giữ 0,20 vì đây là ngưỡng cao nhất trong các mức đã thử vẫn truy xuất đúng cả 15 câu trong phạm vi. Các kết quả trên đo retrieval từ văn bản. Phản hồi của LLM, ngắt lời và độ trễ giọng nói chưa được đo.
+
 ## 2. Đánh giá bằng giọng nói
+
+Chưa có phiên chạy qua micro hoặc transcript. Bảng dưới đây là mẫu ghi kết quả cho lượt chạy.
 
 Hỏi lần lượt theo thứ tự trong eval/questions.json với cấu hình đã chọn ở ARCHITECTURE.md. Dùng transcript để ghi lại câu STT nhận được và câu bot trả lời. Ghi thời gian từ khi người nói dừng đến khi nghe âm đầu tiên của bot.
 

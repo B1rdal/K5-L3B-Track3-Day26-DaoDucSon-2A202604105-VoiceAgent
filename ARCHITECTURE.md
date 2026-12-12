@@ -22,6 +22,8 @@ Prompt yêu cầu gọi search_knowledge trước khi trả lời câu hỏi ki�
 
 ## 4. Thí nghiệm tuning
 
+Đã thử bốn ngưỡng retrieval trên 19 câu và chọn 0,20 theo [kết quả offline](docs/EVALUATION.md#so-sánh-ngưỡng-retrieval). Chưa có số liệu độ trễ hoặc chất lượng từ pipeline giọng nói.
+
 Dùng cùng các câu 2, 4, 10, 14 và 16 trong bộ eval. Thêm một nhịp ngập ngừng ở cùng vị trí trong câu 2 cho mỗi lượt chạy. Đo từ lúc ngừng nói đến lúc nghe âm đầu tiên của bot. Dùng đồng hồ hoặc bản ghi màn hình để đo end-to-end và dùng TTFB từng dịch vụ để phân tích.
 
 | Cấu hình | Thay đổi so với baseline | Latency trung bình | Số lượt bị cắt | Đúng / tổng |
