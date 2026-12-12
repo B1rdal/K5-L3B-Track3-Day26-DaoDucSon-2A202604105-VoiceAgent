@@ -1,37 +1,41 @@
-# Đánh giá end-to-end
-
-Hỏi bằng **giọng nói** toàn bộ câu trong `eval/questions.json` (cấu hình chốt trong
-`ARCHITECTURE.md`). Lấy câu STT nghe được và câu bot trả lời từ `logs/transcript-*.jsonl`.
-
-> 👀 Xem bài mẫu đã điền đầy đủ, có sơ đồ và biểu đồ: [`EVALUATION.example.md`](examples/EVALUATION.example.md)
+# Đánh giá trợ lý CamSearch NL
 
 ## 1. Retrieval offline
 
-Dán kết quả dòng cuối của `voice-agent eval`:
+Đã chạy trực tiếp hàm đánh giá của dự án với ngưỡng mặc định 0.2. Đạt **18/19 (94,7%)**, gồm 15/15 câu trong phạm vi và 3/4 câu ngoài phạm vi. Lượt chạy ban đầu đạt 14/19, sau đó bổ sung thuật ngữ người dùng hay nói vào bốn tiêu đề FAQ.
 
-```text
-TODO
-```
+Câu 19 hỏi giá thuê bao. Retrieval chọn mục giới thiệu CamSearch NL do trùng tên sản phẩm. Mục đó không có giá. Cần kiểm tra bot có từ chối thay vì suy đoán giá trong lượt nói thực tế.
 
-## 2. Kết quả bằng giọng nói
+Điểm retrieval của câu 19 là 0,333, cao hơn một số câu đúng (thấp nhất khoảng 0,244). Tăng ngưỡng đủ để loại câu 19 sẽ loại cả câu trong phạm vi. Giữ ngưỡng 0,2 và dùng câu 19 để kiểm tra bot xử lý tài liệu không có thông tin trả lời.
 
-| # | Câu hỏi (nói) | STT nghe được | Bot trả lời (tóm tắt) | Đúng tài liệu? | Ghi chú |
-| --- | --- | --- | --- | --- | --- |
-| 1 | TODO | TODO | TODO | TODO | TODO |
+## 2. Đánh giá bằng giọng nói
 
-Thêm dòng cho đủ bộ câu hỏi.
+Hỏi lần lượt theo thứ tự trong eval/questions.json với cấu hình đã chọn ở ARCHITECTURE.md. Dùng transcript để ghi lại câu STT nhận được và câu bot trả lời. Ghi thời gian từ khi người nói dừng đến khi nghe âm đầu tiên của bot.
 
-## 3. Tổng hợp
+| # | Câu nói | STT | Tóm tắt câu trả lời | Đúng tài liệu | Latency (s) | Ghi chú |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Mình nói bằng tiếng Việt để tìm đoạn camera được không? | | | | | |
+| 2 | Mở demo local thì chạy uvicorn ở đâu? | | | | | |
+| 3 | Model nạp xong thì kiểm tra ready bằng cách nào? | | | | | |
+| 4 | File index.db phải đặt chỗ nào? | | | | | |
+| 5 | Muốn trình phát có clip thì chép vào web_videos đúng không? | | | | | |
+| 6 | manifest.csv lưu thông tin gì vậy? | | | | | |
+| 7 | ollama mac dinh chay model qwen nao | | | | | |
+| 8 | Lỡ LLM hỏng thì có fallback nào? | | | | | |
+| 9 | Điểm xếp hạng có tính màu áo quần và M-CLIP không? | | | | | |
+| 10 | Tìm không ra ai thì bot có nới điều kiện không? | | | | | |
+| 11 | track_timeline được gọi cho mấy kết quả? | | | | | |
+| 12 | Muốn xem ảnh rõ thì ai duyệt yêu cầu? | | | | | |
+| 13 | Tìm theo tên riêng hay giấy tờ có được không? | | | | | |
+| 14 | Mình nói vào mic thì hệ thống chuyển thành chữ trước à? | | | | | |
+| 15 | Một người qua nhiều camera đã được ghép thành một hành trình chưa? | | | | | |
+| 16 | Hôm nay vàng giá bao nhiêu? | | | | | |
+| 17 | Chiều mai Hà Nội có mưa không? | | | | | |
+| 18 | Đội nào vô địch World Cup 2018? | | | | | |
+| 19 | CamSearch NL có gói thuê bao giá bao nhiêu? | | | | | |
 
-| Chỉ số | Giá trị |
-| --- | --- |
-| Trả lời đúng tài liệu (trong phạm vi) | TODO / TODO |
-| Từ chối đúng (ngoài phạm vi) | TODO / TODO |
-| Câu bịa thông tin | TODO |
-| Lỗi STT (nghe sai làm hỏng câu trả lời) | TODO |
-| Latency trung bình (s) | TODO |
+## 3. Tổng hợp và phân tích
 
-## 4. Phân tích lỗi
+TODO: điền số câu trong phạm vi đúng trên 15, số từ chối đúng trên 4, số câu bịa, số lỗi STT ảnh hưởng kết quả và latency trung bình từ dữ liệu thực.
 
-TODO: 3 lỗi đáng chú ý nhất, nguyên nhân (STT / retrieval / prompt / TTS) và cách đã sửa
-hoặc đề xuất sửa.
+TODO: phân tích ba vấn đề đáng chú ý từ lượt chạy. So sánh câu nói với transcript STT, mục retrieval trả về, nội dung bot nói và âm thanh để xác định lỗi ở STT, retrieval, prompt hay TTS.

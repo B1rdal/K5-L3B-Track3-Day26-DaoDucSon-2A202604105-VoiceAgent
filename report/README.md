@@ -1,22 +1,18 @@
 # Báo cáo nộp bài
 
-## Người nộp
-
-- Họ tên và MSSV (hoặc tên nhóm):
-- Lớp (L3A / L3B):
-- Domain đã chọn:
+- Họ tên và MSSV: ĐÀO ĐỨC SƠN · 2A202604105
+- Lớp: L3B
+- Hình thức: cá nhân
+- Domain: hỗ trợ vận hành và sử dụng bản demo CamSearch NL (P-065).
 
 ## Video demo
 
-Dài 1–2 phút, có đủ: một câu trả lời đúng, một câu ngoài phạm vi bị từ chối, một lần ngắt lời bot.
-Đặt quyền *Bất kỳ ai có đường liên kết đều xem được*.
+Link Google Drive: chờ quay và tải lên.
 
-Link video: <dán link Google Drive vào đây>
+Quay 1–2 phút kèm âm thanh. Hỏi “File index.db phải đặt chỗ nào?” để minh họa câu trả lời có căn cứ. Hỏi “Hôm nay vàng giá bao nhiêu?” để kiểm tra từ chối ngoài phạm vi. Sau đó hỏi về cách chạy bản demo và nói chen khi bot đang trả lời. Bật quyền xem cho bất kỳ ai có liên kết.
 
 ## Khai báo sử dụng AI
 
-| Công cụ | Dùng cho phần nào |
+| Công cụ | Phần sử dụng |
 | --- | --- |
-| | |
-
-Không dùng AI thì ghi "Không sử dụng".
+| OpenAI Codex | Phân tích yêu cầu, soạn FAQ từ README P-065, viết câu hỏi kiểm thử, chạy đánh giá retrieval offline và chuẩn bị tài liệu đo giọng nói. |

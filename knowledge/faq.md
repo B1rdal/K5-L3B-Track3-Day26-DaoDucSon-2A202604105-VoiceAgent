@@ -1,34 +1,48 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# FAQ hỗ trợ bản MVP CamSearch NL
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Nguồn: README của dự án [P-065](https://github.com/AI20K-Build-Phase-Cohort-5/P-065), các mục Kiến trúc, Cài đặt, Chạy và Giới hạn hiện tại. Phạm vi là hướng dẫn vận hành bản MVP.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## CamSearch NL dùng để làm gì?
+CamSearch NL hỗ trợ tìm đoạn camera từ mô tả tiếng Việt về ngoại hình, địa điểm và thời gian.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Chạy bản demo trên máy
+Trong thư mục mvp, chạy uvicorn app:app với host 127.0.0.1 và port 8000. Sau đó mở localhost cổng 8000.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Kiểm tra máy chủ đã sẵn sàng
+Đợi giao diện báo mô hình đã sẵn sàng hoặc xem API /api/ready có trả ready bằng true.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Chỉ mục dữ liệu và tệp index.db
+Bản MVP cần tệp mvp/data/index.db và thư mục mvp/data/crops. Nhận dữ liệu từ trưởng nhóm theo hướng dẫn nội bộ.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Thư mục video phát lại web_videos
+Đặt video bản web trong thư mục mvp/web_videos để bản MVP có dữ liệu phát lại.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Tệp manifest ánh xạ camera
+Tệp mvp/manifest.csv ánh xạ tệp video sang tên camera và giờ bắt đầu quay.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Ollama và mô hình hiểu câu hỏi
+Cấu hình mặc định dùng Ollama với mô hình Qwen 2.5 7B để diễn giải câu hỏi thành điều kiện tìm kiếm.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Fallback khi LLM lỗi
+Nếu LLM gặp lỗi, agent chuyển sang bộ luật dự phòng để phân tích câu hỏi.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Xếp hạng kết quả theo mô tả
+MVP kết hợp độ tương đồng M-CLIP và màu áo quần theo tỷ lệ 70 phần trăm và 30 phần trăm, rồi gộp điểm theo người.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Nới bộ lọc khi trống kết quả
+Khi tìm kiếm ra không kết quả, agent có thể nới điều kiện rồi thử lại. Ví dụ, nếu ngày không có dữ liệu, agent có thể bỏ điều kiện ngày.
+
+## Xem dòng thời gian kết quả
+Agent gọi track_timeline cho ba kết quả khớp nhất để lấy hành trình theo camera và thời gian.
+
+## Làm mờ và yêu cầu xem rõ
+Ảnh được làm mờ mặc định. Luồng demo yêu cầu điều tra viên khác duyệt trước khi xem rõ.
+
+## Hạn chế tìm theo danh tính
+Luồng tìm kiếm từ chối yêu cầu dựa vào tên, giấy tờ hoặc khuôn mặt.
+
+## Nhận dạng giọng nói thành chữ
+MVP dùng nhận dạng giọng nói để chuyển âm thanh thành văn bản trước khi chuyển câu hỏi cho agent.
+
+## Giới hạn ghép hành trình giữa camera
+Theo tài liệu MVP, các lượt xuất hiện từ nhiều camera chưa được hợp nhất thành một hành trình xuyên camera duy nhất.

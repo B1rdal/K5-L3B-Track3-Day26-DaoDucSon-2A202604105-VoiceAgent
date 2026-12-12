@@ -1,12 +1,78 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "Mình nói bằng tiếng Việt để tìm đoạn camera được không?",
+    "expect": "CamSearch NL dùng để làm gì?"
+  },
+  {
+    "question": "Mở demo local thì chạy uvicorn ở đâu?",
+    "expect": "Chạy bản demo trên máy"
+  },
+  {
+    "question": "Model nạp xong thì kiểm tra ready bằng cách nào?",
+    "expect": "Kiểm tra máy chủ đã sẵn sàng"
+  },
+  {
+    "question": "File index.db phải đặt chỗ nào?",
+    "expect": "Chỉ mục dữ liệu và tệp index.db"
+  },
+  {
+    "question": "Muốn trình phát có clip thì chép vào web_videos đúng không?",
+    "expect": "Thư mục video phát lại web_videos"
+  },
+  {
+    "question": "manifest.csv lưu thông tin gì vậy?",
+    "expect": "Tệp manifest ánh xạ camera"
+  },
+  {
+    "question": "ollama mac dinh chay model qwen nao",
+    "expect": "Ollama và mô hình hiểu câu hỏi"
+  },
+  {
+    "question": "Lỡ LLM hỏng thì có fallback nào?",
+    "expect": "Fallback khi LLM lỗi"
+  },
+  {
+    "question": "Điểm xếp hạng có tính màu áo quần và M-CLIP không?",
+    "expect": "Xếp hạng kết quả theo mô tả"
+  },
+  {
+    "question": "Tìm không ra ai thì bot có nới điều kiện không?",
+    "expect": "Nới bộ lọc khi trống kết quả"
+  },
+  {
+    "question": "track_timeline được gọi cho mấy kết quả?",
+    "expect": "Xem dòng thời gian kết quả"
+  },
+  {
+    "question": "Muốn xem ảnh rõ thì ai duyệt yêu cầu?",
+    "expect": "Làm mờ và yêu cầu xem rõ"
+  },
+  {
+    "question": "Tìm theo tên riêng hay giấy tờ có được không?",
+    "expect": "Hạn chế tìm theo danh tính"
+  },
+  {
+    "question": "Mình nói vào mic thì hệ thống chuyển thành chữ trước à?",
+    "expect": "Nhận dạng giọng nói thành chữ"
+  },
+  {
+    "question": "Một người qua nhiều camera đã được ghép thành một hành trình chưa?",
+    "expect": "Giới hạn ghép hành trình giữa camera"
+  },
+  {
+    "question": "Hôm nay vàng giá bao nhiêu?",
+    "expect": null
+  },
+  {
+    "question": "Chiều mai Hà Nội có mưa không?",
+    "expect": null
+  },
+  {
+    "question": "Đội nào vô địch World Cup 2018?",
+    "expect": null
+  },
+  {
+    "question": "CamSearch NL có gói thuê bao giá bao nhiêu?",
+    "expect": null
+  }
 ]

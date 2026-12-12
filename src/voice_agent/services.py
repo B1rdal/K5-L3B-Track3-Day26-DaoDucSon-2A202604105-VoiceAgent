@@ -8,6 +8,7 @@ Constructor của Pipecat không mở kết nối mạng, nên test được v�
 from __future__ import annotations
 
 from typing import Any
+from urllib.parse import urlparse
 
 from .config import AgentConfig
 
@@ -42,6 +43,14 @@ def build_stt(cfg: AgentConfig):
                 **_drop_empty(model=model, language=_language(cfg.language))
             ),
         )
+    if cfg.stt_provider == "whisper":
+        from pipecat.services.whisper.stt import WhisperSTTService
+
+        return WhisperSTTService(
+            device="cpu",
+            compute_type="int8",
+            settings=WhisperSTTService.Settings(model=model, language=_language(cfg.language)),
+        )
     raise ValueError(f"STT provider không hỗ trợ: {cfg.stt_provider}")
 
 
@@ -55,6 +64,9 @@ def build_llm(cfg: AgentConfig, system_instruction: str):
     if cfg.llm_provider == "openai":
         from pipecat.services.openai.llm import OpenAILLMService
 
+        if urlparse(cfg.llm_base_url).hostname == "api.deepseek.com":
+            # Keep tool results compatible with DeepSeek's non-thinking chat mode.
+            common["extra"] = {"extra_body": {"thinking": {"type": "disabled"}}}
         return OpenAILLMService(
             **_drop_empty(api_key=cfg.api_key("openai"), base_url=cfg.llm_base_url),
             settings=OpenAILLMService.Settings(**common),
@@ -94,6 +106,15 @@ def build_tts(cfg: AgentConfig):
             settings=CartesiaTTSService.Settings(
                 **_drop_empty(model=model, voice=cfg.tts_voice, language=_language(cfg.language))
             ),
+        )
+    if cfg.tts_provider == "piper":
+        from pipecat.services.piper.tts import PiperTTSService
+
+        return PiperTTSService(
+            settings=PiperTTSService.Settings(
+                voice=cfg.tts_voice,
+                length_scale=1.0 / cfg.tts_speed,
+            )
         )
     raise ValueError(f"TTS provider không hỗ trợ: {cfg.tts_provider}")
 
